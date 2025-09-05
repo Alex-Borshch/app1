@@ -13,4 +13,5 @@ def index(request):
 
 
 def about(request):
-    return render(request, "main/about.html")
+    context = {"title_about": "About page", "content_about": "THIS IS THE ABOUT PAGE"}
+    return render(request, "main/about.html", context)
