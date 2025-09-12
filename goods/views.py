@@ -1,17 +1,19 @@
-from django.shortcuts import get_object_or_404, render
+from django.core.paginator import Paginator
+from django.shortcuts import get_list_or_404, render
 from goods.models import Product
 
 
-def catalog(request, category_slug):
+def catalog(request, category_slug, page_number=1):
 
-    if category_slug != "all":
-        products = Product.objects.filter(category__slug=category_slug)
+    if category_slug == "all":
+        products = Product.objects.all()
     else:
-        products = get_object_or_404(Product.objects.all())
+        products = get_list_or_404(Product.objects.filter(category__slug=category_slug))
 
-    context = {
-        "products": products,
-    }
+    paginator = Paginator(products, 3)  # количество товаров на странице
+    current_page = paginator.page(page_number)  # с какой страницы начинать показ
+
+    context = {"products": current_page, "slug_url": category_slug}
     return render(request, "goods/catalog.html", context)
 
 
