@@ -1,9 +1,14 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from goods.models import Product
 
 
-def catalog(request):
-    products = Product.objects.all()
+def catalog(request, category_slug):
+
+    if category_slug != "all":
+        products = Product.objects.filter(category__slug=category_slug)
+    else:
+        products = get_object_or_404(Product.objects.all())
+
     context = {
         "products": products,
     }
