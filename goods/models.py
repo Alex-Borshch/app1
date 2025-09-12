@@ -48,5 +48,8 @@ class Product(models.Model):
     def create_id(self):
         return f"{self.id:05}"
 
-    def calc_price_with_discount(self):
-        return round(self.price - self.price * self.discount / 100, 2)
+    def calc_final_price(self):
+        if self.discount:
+            return round(self.price - self.price * self.discount / 100, 2)
+        else:
+            return self.price
