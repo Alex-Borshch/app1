@@ -44,3 +44,9 @@ class Product(models.Model):
 
     def __str__(self):
         return f"{self.name} Количество - {self.quantity}"
+
+    def create_id(self):
+        return f"{self.id:05}"
+
+    def calc_price_with_discount(self):
+        return round(self.price - self.price * self.discount / 100, 2)
