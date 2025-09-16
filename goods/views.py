@@ -3,7 +3,13 @@ from django.shortcuts import get_list_or_404, render
 from goods.models import Product
 
 
-def catalog(request, category_slug, page_number=1):
+def catalog(request, category_slug):
+
+    page_number = request.GET.get(
+        "page", 1
+    )  # второй параметр страница по умолчанию, если нет page_number
+    print(page_number)
+    print(type(page_number))
 
     if category_slug == "all":
         products = Product.objects.all()
@@ -11,7 +17,7 @@ def catalog(request, category_slug, page_number=1):
         products = get_list_or_404(Product.objects.filter(category__slug=category_slug))
 
     paginator = Paginator(products, 3)  # количество товаров на странице
-    current_page = paginator.page(page_number)  # с какой страницы начинать показ
+    current_page = paginator.page((page_number))  # с какой страницы начинать показ
 
     context = {"products": current_page, "slug_url": category_slug}
     return render(request, "goods/catalog.html", context)
