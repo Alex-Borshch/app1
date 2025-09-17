@@ -8,13 +8,22 @@ def catalog(request, category_slug):
     page_number = request.GET.get(
         "page", 1
     )  # второй параметр страница по умолчанию, если нет page_number
-    print(page_number)
-    print(type(page_number))
+
+    on_sale = request.GET.get("on_sale", None)  # Параметры гет запроса (скидка)
+    order_by = request.GET.get("order_by", None)  # Сортировка
+
+    # Добавление фильтров по очереди по мере необходимости
 
     if category_slug == "all":
         products = Product.objects.all()
     else:
         products = get_list_or_404(Product.objects.filter(category__slug=category_slug))
+
+    if on_sale:
+        products = products.filter(discount__gt=0)
+
+    if order_by and order_by != "default":
+        products = products.order_by(order_by)
 
     paginator = Paginator(products, 3)  # количество товаров на странице
     current_page = paginator.page((page_number))  # с какой страницы начинать показ
